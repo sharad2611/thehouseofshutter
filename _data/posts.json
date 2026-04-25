@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Sarah & James — A Golden Hour Wedding in Winnipeg",
+    "date": "2025-05-10",
+    "category": "weddings",
+    "cover_image": "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=85",
+    "excerpt": "When Sarah told me she wanted their wedding to feel like a warm summer evening that never ends, I knew exactly what we were going for. From the ceremony in a sunlit garden to dancing barefoot on the grass — this day was pure magic.",
+    "featured": true,
+    "slug": "sarah-james-golden-hour-winnipeg"
+  },
+  {
+    "title": "How to Feel Natural in Front of the Camera",
+    "date": "2025-04-18",
+    "category": "tips",
+    "cover_image": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=80",
+    "excerpt": "Nervous about your photos? You're not alone. Here are my favourite tips to help you relax and be yourself on the big day.",
+    "featured": false,
+    "slug": "how-to-feel-natural-camera"
+  },
+  {
+    "title": "Priya & Arjun — A Romantic Winnipeg Winter Wedding",
+    "date": "2025-03-05",
+    "category": "weddings",
+    "cover_image": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=700&q=80",
+    "excerpt": "Snow, candlelight, and two people completely in love. This winter wedding was everything soft and beautiful.",
+    "featured": false,
+    "slug": "priya-arjun-winter-wedding"
+  },
+  {
+    "title": "Why I Shoot Film and Digital Together",
+    "date": "2025-02-14",
+    "category": "behind",
+    "cover_image": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=80",
+    "excerpt": "There's something timeless about film that digital alone can't replicate. Here's how I blend both for a look that's truly one of a kind.",
+    "featured": false,
+    "slug": "film-and-digital-together"
+  },
+  {
+    "title": "Destination Wedding in Tuscany — Maya & Daniel",
+    "date": "2025-01-22",
+    "category": "travel",
+    "cover_image": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80",
+    "excerpt": "Rolling hills, warm amber light, and a love story that felt like a film. Travelling to Tuscany for this wedding was a dream come true.",
+    "featured": false,
+    "slug": "tuscany-destination-wedding"
+  },
+  {
+    "title": "The Best Times of Day for Golden Hour Wedding Photos",
+    "date": "2024-12-10",
+    "category": "tips",
+    "cover_image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=80",
+    "excerpt": "Timing is everything when it comes to gorgeous natural light. Here's how to plan your day around the most magical moments of light.",
+    "featured": false,
+    "slug": "golden-hour-timing-guide"
+  },
+  {
+    "title": "Kavya & Vikram — A Dreamy Autumn Ceremony",
+    "date": "2024-11-03",
+    "category": "weddings",
+    "cover_image": "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=80",
+    "excerpt": "Crimson leaves, misty mornings, and a couple who danced like no one was watching. This autumn wedding had all the feels.",
+    "featured": false,
+    "slug": "kavya-vikram-autumn-ceremony"
+  },
+  {
+    "title": "My Favourite Gear for Wedding Days",
+    "date": "2024-10-15",
+    "category": "behind",
+    "cover_image": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80",
+    "excerpt": "After 8 years and 400+ weddings, here's the kit I trust every single time — and why I always bring a backup of everything.",
+    "featured": false,
+    "slug": "favourite-wedding-gear"
+  },
+  {
+    "title": "Eloping in Banff — Everything You Need to Know",
+    "date": "2024-09-20",
+    "category": "travel",
+    "cover_image": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=700&q=80",
+    "excerpt": "The Canadian Rockies make for one of the most breathtaking backdrops on earth. Here's a full guide to planning your Banff elopement.",
+    "featured": false,
+    "slug": "eloping-in-banff-guide"
+  }
+]

@@ -1,0 +1,107 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads/media"
+public_folder: "/uploads/media"
+
+# Enable editorial workflow (draft -> review -> publish)
+publish_mode: editorial_workflow
+
+collections:
+
+  # ── BLOG POSTS ──────────────────────────────────────────
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Weddings", value: "weddings" }
+          - { label: "Tips for Couples", value: "tips" }
+          - { label: "Behind the Lens", value: "behind" }
+          - { label: "Destinations", value: "travel" }
+      - { label: "Cover Image", name: "cover_image", widget: "image" }
+      - { label: "Excerpt", name: "excerpt", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Featured?", name: "featured", widget: "boolean", default: false }
+
+  # ── PORTFOLIO GALLERIES ──────────────────────────────────
+  - name: "portfolio"
+    label: "Portfolio Galleries"
+    files:
+
+      - label: "Weddings Gallery"
+        name: "weddings"
+        file: "_data/gallery-weddings.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", default: "Wedding photo" }
+
+      - label: "Engagements Gallery"
+        name: "engagement"
+        file: "_data/gallery-engagement.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", default: "Engagement photo" }
+
+      - label: "Pre-Wedding Gallery"
+        name: "prewedding"
+        file: "_data/gallery-prewedding.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", default: "Pre-wedding photo" }
+
+      - label: "Baby Showers Gallery"
+        name: "babyshower"
+        file: "_data/gallery-babyshower.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", default: "Baby shower photo" }
+
+      - label: "Portraits Gallery"
+        name: "portraits"
+        file: "_data/gallery-portraits.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - { label: "Alt Text", name: "alt", widget: "string", default: "Portrait photo" }
+
+  # ── SITE SETTINGS ────────────────────────────────────────
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Contact Info"
+        name: "contact"
+        file: "_data/contact.json"
+        fields:
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Based In", name: "location", widget: "string" }
+          - { label: "Booking Season", name: "booking", widget: "string" }
+          - { label: "Instagram URL", name: "instagram", widget: "string", required: false }

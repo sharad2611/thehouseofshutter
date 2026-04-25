@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — The House of Shutter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:       #35858E;
+    --sage:       #7DA78C;
+    --sage-light: #C2D099;
+    --cream:      #E6EEC9;
+    --cream-pale: #F2F6E4;
+    --dark:       #1D3A3C;
+    --mid:        #4A7A72;
+    --white:      #FAFDF5;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream-pale); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--cream-pale);
+    border-bottom: 1px solid rgba(53,133,142,0.12);
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; padding: 0 48px; height: 62px;
+  }
+  .nav-left, .nav-right { display: flex; gap: 40px; list-style: none; align-items: center; }
+  .nav-right { justify-content: flex-end; }
+  .nav-links a {
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; color: var(--mid); transition: color 0.3s; font-weight: 400;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--dark); text-decoration: none; text-align: center; white-space: nowrap; line-height: 1;
+  }
+  .nav-logo span {
+    display: block; font-size: 9px; font-weight: 400; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--teal); margin-top: 3px; font-family: 'Jost', sans-serif;
+  }
+
+  /* BROWSE BAR */
+  .browse-bar {
+    background: var(--dark);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 48px; border-bottom: 1px solid rgba(194,208,153,0.1);
+    position: sticky; top: 62px; z-index: 99;
+  }
+  .browse-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400; font-style: italic;
+    color: var(--cream); padding: 18px 48px 18px 0;
+    border-right: 1px solid rgba(194,208,153,0.15);
+    margin-right: 40px; flex-shrink: 0;
+  }
+  .browse-tabs { display: flex; gap: 0; }
+  .browse-tab {
+    font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(230,238,201,0.5); padding: 22px 32px;
+    cursor: pointer; transition: color 0.3s, background 0.3s;
+    border: none; background: none; font-family: 'Jost', sans-serif;
+    position: relative;
+  }
+  .browse-tab::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--sage-light); transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .browse-tab:hover { color: rgba(230,238,201,0.85); }
+  .browse-tab.active { color: var(--cream); }
+  .browse-tab.active::after { transform: scaleX(1); }
+
+  /* INTRO SECTION */
+  .portfolio-intro {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 480px; align-items: center;
+    padding: 80px 120px; gap: 80px;
+    background: var(--cream-pale);
+    border-bottom: 1px solid rgba(53,133,142,0.1);
+  }
+  .intro-left { padding-right: 40px; border-right: 1px solid rgba(53,133,142,0.15); }
+  .category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 500; line-height: 1.05;
+    color: var(--dark); text-transform: uppercase;
+    letter-spacing: 0.01em; margin-bottom: 36px;
+  }
+  .intro-left p {
+    font-size: 14.5px; line-height: 1.9; color: var(--mid);
+    font-weight: 300; margin-bottom: 16px;
+  }
+  .intro-tagline {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--teal); margin-top: 28px; text-wrap: pretty;
+  }
+  .intro-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 16px;
+  }
+  .intro-img {
+    width: 72%; aspect-ratio: 3/4;
+    overflow: hidden; border-radius: 50% / 40%;
+  }
+  .intro-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.7s ease;
+  }
+  .intro-img:hover img { transform: scale(1.04); }
+
+  /* GALLERY SECTION */
+  .gallery-section { padding: 70px 70px 100px; }
+
+  /* Masonry-style grid */
+  .gallery-grid {
+    columns: 3; column-gap: 16px;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 16px;
+    overflow: hidden; position: relative; cursor: pointer;
+    display: block;
+  }
+  .gallery-item img {
+    width: 100%; display: block;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item .img-overlay {
+    position: absolute; inset: 0;
+    background: rgba(29,58,60,0); transition: background 0.4s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .img-overlay { background: rgba(29,58,60,0.28); }
+  .gallery-item .img-overlay span {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--cream); opacity: 0; transition: opacity 0.3s; font-family: 'Jost', sans-serif;
+  }
+  .gallery-item:hover .img-overlay span { opacity: 1; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(29,58,60,0.95);
+    display: none; align-items: center; justify-content: center;
+    padding: 40px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 85vw; max-height: 85vh;
+    object-fit: contain; display: block;
+  }
+  .lb-close {
+    position: absolute; top: 28px; right: 36px;
+    font-size: 32px; color: var(--cream); cursor: pointer;
+    background: none; border: none; line-height: 1;
+    font-family: 'Jost', sans-serif; font-weight: 300;
+    transition: color 0.3s;
+  }
+  .lb-close:hover { color: var(--sage-light); }
+  .lb-prev, .lb-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 28px; color: rgba(230,238,201,0.6); cursor: pointer;
+    background: none; border: none; padding: 20px;
+    transition: color 0.3s; font-family: 'Jost', sans-serif;
+  }
+  .lb-prev { left: 20px; }
+  .lb-next { right: 20px; }
+  .lb-prev:hover, .lb-next:hover { color: var(--cream); }
+
+  /* CTA STRIP */
+  .portfolio-cta {
+    background: var(--teal); padding: 70px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px;
+  }
+  .portfolio-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3vw, 38px); font-weight: 300; font-style: italic;
+    color: var(--cream); max-width: 600px; line-height: 1.5;
+  }
+  .btn-primary {
+    display: inline-block; padding: 15px 44px; flex-shrink: 0;
+    background: var(--dark); color: var(--cream);
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.3s;
+  }
+  .btn-primary:hover { background: #122628; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 52px 80px 36px;
+    display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--cream); letter-spacing: 0.08em; }
+  .footer-divider { width: 34px; height: 1px; background: var(--sage); }
+  .footer-links { display: flex; gap: 36px; }
+  .footer-links a { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(230,238,201,0.4); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--sage-light); }
+  .footer-copy { font-size: 11px; color: rgba(230,238,201,0.22); letter-spacing: 0.1em; }
+
+  /* Transitions */
+  .gallery-grid { transition: opacity 0.3s ease; }
+  .gallery-grid.fading { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links nav-left">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#portfolio">Gallery</a></li>
+    <li><a href="index.html#services">Services</a></li>
+  </ul>
+  <a href="index.html" class="nav-logo">
+    The House of Shutter
+    <span>Wedding Photography</span>
+  </a>
+  <ul class="nav-links nav-right">
+    <li><a href="index.html#testimonials">Stories</a></li>
+    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- BROWSE BAR -->
+<div class="browse-bar">
+  <div class="browse-label">browse</div>
+  <div class="browse-tabs">
+    <button class="browse-tab active" data-cat="weddings">Weddings</button>
+    <button class="browse-tab" data-cat="engagement">Engagements + Couples</button>
+    <button class="browse-tab" data-cat="prewedding">Pre-Wedding</button>
+    <button class="browse-tab" data-cat="babyshower">Baby Showers</button>
+    <button class="browse-tab" data-cat="portraits">Portraits</button>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="portfolio-intro" id="portfolioIntro">
+  <div class="intro-left">
+    <h1 class="category-title" id="catTitle">Storytelling for<br>Timeless Souls</h1>
+    <p id="catDesc1">As your storytelling photographer, I'll guide you when needed to help you feel confident and natural, while also giving space for real moments to unfold.</p>
+    <p id="catDesc2">We'll focus on the in-between — the movement, the quiet details, and the memories that make you say "That is so perfectly us." The kind of photos that end up in scrapbooks, frames, and hearts for decades to come.</p>
+    <p class="intro-tagline" id="catTagline">Let's tell your story in a way you will never forget.</p>
+  </div>
+  <div class="intro-right">
+    <div class="intro-img" id="introImg">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=85" alt="Category hero" id="introImgEl">
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-section">
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="portfolio-cta">
+  <p>"Every photograph is a love letter to a moment that will never come again."</p>
+  <a href="index.html#contact" class="btn-primary">Book Your Date</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The House of Shutter</div>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="index.html#about">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#testimonials">Stories</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 The House of Shutter. All rights reserved.</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">×</button>
+  <button class="lb-prev" id="lbPrev">&#8592;</button>
+  <img src="" alt="" id="lbImg">
+  <button class="lb-next" id="lbNext">&#8594;</button>
+</div>
+
+<script>
+  const categories = {
+    weddings: {
+      title: "Weddings",
+      desc1: "Your wedding day is one of the most intimate chapters of your love story. I step into your day quietly, documenting every tear, every laugh, every stolen glance — so you can live fully in the moment.",
+      desc2: "From the delicate morning rituals to the last dance under the stars, every frame is crafted with intention and heart.",
+      tagline: "Full-day coverage · Documentary + Editorial style",
+      heroImg: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" },
+      ]
+    },
+    engagement: {
+      title: "Engagements\n+ Couples",
+      desc1: "Celebrate your 'yes' with a relaxed, candid session that captures who you are together. No stiff poses — just you, your partner, and the joy of being in love.",
+      desc2: "Engagement sessions also give us a chance to connect before the big day, so on your wedding morning you already feel at ease with the camera.",
+      tagline: "Candid · Relaxed · Deeply personal",
+      heroImg: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1508243771214-6e95d137426b?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1583939411023-14783179e581?w=800&q=80" },
+      ]
+    },
+    prewedding: {
+      title: "Pre-Wedding\nShoots",
+      desc1: "A dedicated session for you to simply be yourselves. At locations meaningful to your love story, we create portraits that are timeless and deeply personal.",
+      desc2: "Whether it's the place you first met, a dreamy landscape, or a city rooftop at golden hour — we'll find a setting that tells your story.",
+      tagline: "Golden hour · Intimate locations · Fine art portraits",
+      heroImg: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=80" },
+      ]
+    },
+    babyshower: {
+      title: "Baby Showers\n+ Maternity",
+      desc1: "The journey to parenthood is one of life's most tender chapters. I capture the warmth, anticipation and love that surrounds the arrival of a new life.",
+      desc2: "From bump portraits to the joy of a baby shower celebration — every photograph celebrates this extraordinary season of life.",
+      tagline: "Gentle · Warm · Celebratory",
+      heroImg: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1491013516836-7db643ee125a?w=800&q=80" },
+      ]
+    },
+    portraits: {
+      title: "Portraits",
+      desc1: "Great portraiture is about presence — capturing who you truly are in a single frame. Whether for personal branding, family milestones, or simply to mark a moment, I photograph people authentically.",
+      desc2: "Relaxed, guided sessions that feel more like a conversation than a photoshoot.",
+      tagline: "Personal · Authentic · Timeless",
+      heroImg: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=85",
+      images: [
+        { src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80" },
+        { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80" },
+        { src: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=700&q=80" },
+        { src: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900&q=80" },
+      ]
+    }
+  };
+
+  let currentCat = 'weddings';
+  let currentIndex = 0;
+  let currentImages = [];
+
+  function renderCategory(cat) {
+    const data = categories[cat];
+    currentCat = cat;
+    currentImages = data.images;
+
+    // Update intro
+    document.getElementById('catTitle').innerHTML = data.title.replace('\n', '<br>');
+    document.getElementById('catDesc1').textContent = data.desc1;
+    document.getElementById('catDesc2').textContent = data.desc2;
+    document.getElementById('catTagline').textContent = data.tagline;
+    document.getElementById('introImgEl').src = data.heroImg;
+
+    // Fade & rebuild grid
+    const grid = document.getElementById('galleryGrid');
+    grid.classList.add('fading');
+    setTimeout(() => {
+      grid.innerHTML = '';
+      data.images.forEach((img, i) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `<img src="${img.src}" alt="Photo ${i+1}" loading="lazy">
+          <div class="img-overlay"><span>View</span></div>`;
+        item.addEventListener('click', () => openLightbox(i));
+        grid.appendChild(item);
+      });
+      grid.classList.remove('fading');
+    }, 280);
+  }
+
+  // Tabs
+  document.querySelectorAll('.browse-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.browse-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderCategory(tab.dataset.cat);
+    });
+  });
+
+  // Lightbox
+  function openLightbox(index) {
+    currentIndex = index;
+    document.getElementById('lbImg').src = currentImages[index].src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  });
+  document.getElementById('lbPrev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    document.getElementById('lbImg').src = currentImages[currentIndex].src;
+  });
+  document.getElementById('lbNext').addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    document.getElementById('lbImg').src = currentImages[currentIndex].src;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  });
+
+  // Init
+  renderCategory('weddings');
+</script>
+</body>
+</html>
