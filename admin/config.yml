@@ -2,6 +2,13 @@ backend:
   name: git-gateway
   branch: main
 
+# ── Cloudinary media library (replace YOUR_CLOUD_NAME and YOUR_API_KEY) ──
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: YOUR_CLOUD_NAME
+    api_key: YOUR_API_KEY
+
 media_folder: "uploads/media"
 public_folder: "/uploads/media"
 

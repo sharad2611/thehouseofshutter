@@ -209,6 +209,72 @@
   /* Transitions */
   .gallery-grid { transition: opacity 0.3s ease; }
   .gallery-grid.fading { opacity: 0; }
+
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--dark); transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu { position: fixed; top: 56px; left: 0; right: 0; bottom: 0; background: var(--dark); z-index: 999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; font-style: italic; color: var(--cream); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--sage-light); }
+
+  /* ══ TABLET ≤ 1024px ══ */
+  @media (max-width: 1024px) {
+    nav { padding: 0 32px; }
+    .browse-bar { padding: 0 24px; }
+    .browse-label { display: none; }
+    .browse-tab { padding: 18px 18px; font-size: 9.5px; }
+    .portfolio-intro { padding: 60px 48px; gap: 48px; }
+    .gallery-section { padding: 50px 40px 80px; }
+    .gallery-grid { columns: 2; }
+    .portfolio-cta { padding: 56px 48px; }
+    footer { padding: 44px 40px 28px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+  }
+
+  /* ══ MOBILE ≤ 768px ══ */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { grid-template-columns: 1fr auto; padding: 0 20px; height: 56px; }
+    .nav-left, .nav-right { display: none; }
+    .nav-logo { font-size: 17px; text-align: left; }
+    .nav-logo span { display: none; }
+    .hamburger { display: flex; }
+
+    /* Browse bar — scrollable */
+    .browse-bar { padding: 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; top: 56px; }
+    .browse-bar::-webkit-scrollbar { display: none; }
+    .browse-label { display: none; }
+    .browse-tab { padding: 16px 16px; font-size: 9px; white-space: nowrap; }
+
+    /* Intro */
+    .portfolio-intro { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; min-height: auto; }
+    .intro-left { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(53,133,142,0.15); padding-bottom: 32px; }
+    .intro-right { align-items: center; }
+    .intro-img { width: 60%; }
+    .category-title { font-size: clamp(28px, 8vw, 42px); margin-bottom: 20px; }
+
+    /* Gallery */
+    .gallery-section { padding: 36px 16px 60px; }
+    .gallery-grid { columns: 2; column-gap: 10px; }
+    .gallery-item { margin-bottom: 10px; }
+
+    /* CTA */
+    .portfolio-cta { flex-direction: column; text-align: center; padding: 48px 24px; gap: 28px; }
+
+    /* Footer */
+    footer { padding: 40px 20px 28px; gap: 22px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
+    .footer-logo { font-size: 20px; }
+  }
+
+  /* ══ SMALL MOBILE ≤ 390px ══ */
+  @media (max-width: 390px) {
+    .gallery-grid { columns: 1; }
+  }
 </style>
 </head>
 <body>
@@ -229,7 +295,20 @@
     <li><a href="portfolio.html" class="active">Portfolio</a></li>
     <li><a href="index.html#contact">Contact</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="portfolio.html" class="mobile-link">Portfolio</a>
+  <a href="index.html#services" class="mobile-link">Services</a>
+  <a href="index.html#testimonials" class="mobile-link">Stories</a>
+  <a href="blog.html" class="mobile-link">Blog</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+</div>
 
 <!-- BROWSE BAR -->
 <div class="browse-bar">
@@ -449,6 +528,20 @@
 
   // Init
   renderCategory('weddings');
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function showHamburger() { hamburger.style.display = window.innerWidth <= 768 ? 'flex' : 'none'; }
+  showHamburger(); window.addEventListener('resize', showHamburger);
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+    hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); document.body.style.overflow = '';
+  }));
 </script>
 </body>
 </html>
