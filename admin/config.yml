@@ -6,8 +6,8 @@ backend:
 media_library:
   name: cloudinary
   config:
-    cloud_name: YOUR_CLOUD_NAME
-    api_key: YOUR_API_KEY
+    cloud_name: thehouseofshutter
+    api_key: 259293167232547
 
 media_folder: "uploads/media"
 public_folder: "/uploads/media"
